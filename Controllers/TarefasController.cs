@@ -32,5 +32,21 @@ namespace TarefasApi.Controllers
       return CreatedAtAction(nameof(Get), new { id = novaTarefa.Id }, novaTarefa);
     }
 
+    [HttpDelete("{id}")]
+    public IActionResult Deletar(int id)
+    {
+      var tarefa = _context.Tarefas.FirstOrDefault(tarefa => tarefa.Id == id);
+
+      if (tarefa == null)
+      {
+        return NotFound("Tarefa não encontrada");
+      }
+
+      _context.Tarefas.Remove(tarefa);
+      _context.SaveChanges();
+
+      return NoContent();
+    }
+
   }
 }

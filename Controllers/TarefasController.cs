@@ -48,5 +48,25 @@ namespace TarefasApi.Controllers
       return NoContent();
     }
 
+    [HttpPut("{id}")]
+    public IActionResult Atualizar(int id, Tarefa tarefaAtualizada)
+    {
+      var tarefa = _context.Tarefas.FirstOrDefault(tarefa => tarefa.Id == id);
+
+      if (tarefa == null)
+      {
+        return NotFound("Tarefa não encontrada");
+      }
+
+      tarefa.Titulo = tarefaAtualizada.Titulo;
+      tarefa.Descricao = tarefaAtualizada.Descricao;
+      tarefa.StatusConclusao = tarefaAtualizada.StatusConclusao;
+
+      _context.SaveChanges();
+
+      return NoContent();
+    }
+
+
   }
 }

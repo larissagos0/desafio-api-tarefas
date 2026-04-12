@@ -1,6 +1,6 @@
 # 📌 API de Tarefas (.NET 8)
 
-Este projeto é uma API REST desenvolvida em .NET 8 para gerenciamento de tarefas, como parte de um desafio para vaga de estágio.
+Este projeto é uma API REST desenvolvida em .NET 8 para gerenciamento de tarefas, com foco em aprendizado e prática de desenvolvimento backend.
 
 ## 🚀 Tecnologias utilizadas
 

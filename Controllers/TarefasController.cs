@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using TarefasApi.Models;
+using TarefasApi.Data;
 
 namespace TarefasApi.Controllers
 {
@@ -8,36 +9,25 @@ namespace TarefasApi.Controllers
   public class TarefasController : ControllerBase
   {
 
-    private static List<Tarefa> tarefas = new List<Tarefa>
-        {
-            new Tarefa
-            {
-                Id = 1,
-                Titulo = "Estudar C#",
-                Descricao = "Aprender a criar API",
-                StatusConclusao = false
-            },
-            new Tarefa
-            {
-                Id = 2,
-                Titulo = "Fazer projeto",
-                Descricao = "Criar API de tarefas",
-                StatusConclusao = false
-            }
-        };
+    private readonly AppDbContext _context;
+
+    public TarefasController(AppDbContext context)
+    {
+      _context = context;
+    }
 
     [HttpGet]
     public ActionResult<List<Tarefa>> Get()
     {
-      return Ok(tarefas);
+      return Ok(_context.Tarefas.ToList());
     }
 
     [HttpPost]
     public ActionResult<Tarefa> Criar(Tarefa novaTarefa)
     {
-      novaTarefa.Id = tarefas.Count + 1;
 
-      tarefas.Add(novaTarefa);
+      _context.Tarefas.Add(novaTarefa);
+      _context.SaveChanges();
 
       return CreatedAtAction(nameof(Get), new { id = novaTarefa.Id }, novaTarefa);
     }
